@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/cocoa" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center" android:padding="18dp">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center">
+            <ImageView android:layout_width="62dp" android:layout_height="62dp"
+                android:src="@drawable/mark" android:contentDescription="@null"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+                android:textSize="28sp" android:textColor="#FFF1D2" android:text="@string/app_name"/>
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center" android:layout_marginTop="6dp" android:maxWidth="440dp"
+            android:textAllCaps="true" android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+            android:text="@string/update_title" android:textSize="31sp" android:textColor="#FFF1D2"/>
+        <TextView android:id="@+id/versions" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center" android:layout_marginTop="8dp" android:fontFamily="sans-serif-condensed"
+            android:textStyle="bold" android:textSize="22sp" android:textColor="#FFBF35"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center" android:layout_marginTop="14dp" android:maxWidth="340dp"
+            android:text="@string/update_explain" android:textSize="16sp" android:textColor="#EFD3B8"/>
+        <Button android:id="@+id/download" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minWidth="258dp" android:minHeight="54dp" android:layout_marginTop="22dp"
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+            android:drawableStart="@drawable/download" android:drawablePadding="12dp"
+            android:background="@drawable/cta" android:fontFamily="sans-serif-condensed"
+            android:textColor="#241A17" android:textSize="18sp" android:textStyle="bold"
+            android:text="@string/update_download"/>
+        <Button android:id="@+id/later" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minWidth="258dp" android:minHeight="50dp" android:layout_marginTop="7dp"
+            android:background="?android:attr/selectableItemBackground" android:textColor="#FFF1D2"
+            android:textSize="16sp" android:textAllCaps="false" android:text="@string/update_later"/>
+    </LinearLayout>
+</ScrollView>

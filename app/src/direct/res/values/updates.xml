@@ -1,0 +1,8 @@
+<resources>
+    <string name="update_versions" translatable="false">%1$s  →  %2$s</string>
+    <string name="update_title">Update available</string>
+    <string name="update_explain">A new version is ready on pdiablo.me. Download the APK and open it to update the app.</string>
+    <string name="update_download">Download APK</string>
+    <string name="update_later">Remind me tomorrow</string>
+    <string name="no_browser">Open pdiablo.me in a browser to download the update.</string>
+</resources>

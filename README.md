@@ -22,6 +22,12 @@ The trainer supports English, Russian, German, French, Spanish, Portuguese, Japa
 
 Tap the sun or moon at the top to switch themes without changing the deal. The offline trainer saves the preference locally. Online tables have a separate toggle next to the sound button on Android. The browser remembers the online setting. Custom names are limited to ten characters. The lobby shortens wide names visually to keep the controls in place.
 
+## Website edition updates
+
+Starting with 0.3.2, the website edition checks [the Android release file](https://pdiablo.me/android/release.json) when the launcher opens. It caches the response for six hours and sends no account details. The launcher waits up to 1.5 seconds. A late response can be used on the next launch without interrupting play.
+
+If a newer version is available, tap **Download APK** and open the downloaded file to confirm the installation. **Remind me tomorrow** skips that version for 24 hours. An earlier installation needs one manual update. The offline edition uses the F-Droid client for updates.
+
 ## Build from source
 
 Use OpenJDK 17, Android SDK platform 36 and Build Tools 35.0.0. Set ANDROID_HOME to the SDK directory and JAVA_HOME to the JDK directory. The pinned Gradle wrapper downloads Gradle 8.11.1 on first use. Dependencies are resolved from Google Maven and Maven Central. No IDE, API key, account or signing secret is needed.
@@ -37,7 +43,7 @@ adb install -r app/build/outputs/apk/fdroid/preview/app-fdroid-preview.apk
 
 The unsigned store artifact is `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`. Use the separate preview for local installation. The Android package manager requires the same signing key for app updates.
 
-To build the website edition, run `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
+For the website edition, run `git switch --detach direct-v0.3.2`, `./test-updates.sh` and `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
 
 ## Privacy and scope
 

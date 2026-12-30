@@ -1,0 +1,7 @@
+<resources>
+    <string name="update_title">Nova versão</string>
+    <string name="update_explain">A atualização está no pdiablo.me. Baixe o APK e abra o arquivo para atualizar o aplicativo.</string>
+    <string name="update_download">Baixar APK</string>
+    <string name="update_later">Lembrar amanhã</string>
+    <string name="no_browser">Abra pdiablo.me no navegador para baixar a atualização.</string>
+</resources>

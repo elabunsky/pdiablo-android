@@ -1,0 +1,7 @@
+<resources>
+    <string name="update_title">发现新版本</string>
+    <string name="update_explain">新版本已在 pdiablo.me 上发布。请下载并打开 APK 文件以更新应用。</string>
+    <string name="update_download">下载 APK</string>
+    <string name="update_later">明天提醒我</string>
+    <string name="no_browser">请在浏览器中打开 pdiablo.me 下载更新。</string>
+</resources>

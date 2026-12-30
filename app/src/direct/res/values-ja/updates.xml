@@ -1,0 +1,7 @@
+<resources>
+    <string name="update_title">新しいバージョン</string>
+    <string name="update_explain">pdiablo.me から APK をダウンロードし、ファイルを開いてアプリを更新してください。</string>
+    <string name="update_download">APK をダウンロード</string>
+    <string name="update_later">明日もう一度通知</string>
+    <string name="no_browser">ブラウザで pdiablo.me を開き、更新版をダウンロードしてください。</string>
+</resources>

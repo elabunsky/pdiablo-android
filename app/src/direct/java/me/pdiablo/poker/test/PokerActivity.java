@@ -3,6 +3,15 @@ package me.pdiablo.poker.test;
 
 import me.pdiablo.poker.R;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.TextView;
+import android.widget.Toast;
 import android.net.Uri;
 import android.os.Build;
 import android.view.WindowManager;
@@ -11,6 +20,95 @@ import com.google.androidbrowserhelper.trusted.LauncherActivity;
 
 /** Open the game in the user's browser profile. OAuth stays entirely in the browser. */
 public final class PokerActivity extends LauncherActivity {
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable deadline = () -> decide(null);
+    private ReleaseFeed feed;
+    private boolean decided, pendingLaunch, foreground;
+
+    @Override protected boolean shouldLaunchImmediately() {
+        return false;
+    }
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        if (isFinishing()) return;
+        feed = new ReleaseFeed(getSharedPreferences("direct_updates", MODE_PRIVATE));
+        AndroidRelease cached = feed.cached();
+        if (cached != null) {
+            decide(cached);
+            return;
+        }
+        setContentView(R.layout.check_release);
+        main.postDelayed(deadline, 1500);
+        new Thread(() -> {
+            AndroidRelease latest = feed.fetch();
+            // A late response may populate the cache, but it never interrupts a game.
+            main.post(() -> decide(latest));
+        }, "pdiablo-release").start();
+    }
+
+    private void decide(AndroidRelease latest) {
+        if (decided || isFinishing() || isDestroyed()) return;
+        decided = true;
+        main.removeCallbacks(deadline);
+        if (latest != null) {
+            try {
+                PackageInfo installed = getPackageManager().getPackageInfo(getPackageName(), 0);
+                long code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                        ? installed.getLongVersionCode() : installed.versionCode;
+                if (feed.shouldOffer(latest, code)) {
+                    showOffer(installed.versionName, latest);
+                    return;
+                }
+            } catch (PackageManager.NameNotFoundException ignored) {
+                // A failed version lookup should never prevent access to the game.
+            }
+        }
+        enterGame();
+    }
+
+    private void showOffer(String installed, AndroidRelease latest) {
+        setContentView(R.layout.new_release);
+        TextView versions = findViewById(R.id.versions);
+        versions.setText(getString(R.string.update_versions, installed, latest.name));
+        findViewById(R.id.later).setOnClickListener(v -> {
+            feed.later(latest);
+            v.setEnabled(false);
+            enterGame();
+        });
+        findViewById(R.id.download).setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(latest.download()))
+                        .addCategory(Intent.CATEGORY_BROWSABLE));
+                feed.later(latest);
+                finish();
+            } catch (ActivityNotFoundException | SecurityException ignored) {
+                Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void enterGame() {
+        pendingLaunch = !foreground;
+        if (foreground && !isFinishing()) launchTwa();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        foreground = true;
+        if (pendingLaunch) enterGame();
+    }
+
+    @Override protected void onPause() {
+        foreground = false;
+        super.onPause();
+    }
+
+    @Override protected void onDestroy() {
+        main.removeCallbacksAndMessages(null);
+        super.onDestroy();
+    }
+
     // Let the page draw its background behind the camera cutout. The page
     // uses safe-area insets for text and buttons, including after rotation.
     @Override

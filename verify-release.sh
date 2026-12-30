@@ -9,6 +9,7 @@ signing=$("$tools/apksigner" verify --verbose --print-certs "$apk")
 badging=$("$tools/aapt" dump badging "$apk")
 manifest=$("$tools/aapt" dump xmltree "$apk" AndroidManifest.xml)
 export signing badging manifest
+export RELEASE_JSON="${3:-}"
 python3 - <<'PY'
 import json, os, re
 from pathlib import Path
@@ -31,4 +32,10 @@ for link in links:
         break
 else:
     raise SystemExit('APK does not match site/.well-known/assetlinks.json')
+if os.environ.get('RELEASE_JSON'):
+    version = re.search(r"versionCode='([1-9][0-9]{0,8})' versionName='([0-9]{1,5}(?:\.[0-9]{1,5}){2})'", os.environ['badging'])
+    if package != 'me.pdiablo.poker.test' or not version:
+        raise SystemExit('Unexpected package or version for direct distribution')
+    result = dict(applicationId=package, versionCode=int(version[1]), versionName=version[2])
+    Path(os.environ['RELEASE_JSON']).write_text(json.dumps(result, indent=2) + '\n')
 PY
