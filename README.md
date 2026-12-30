@@ -24,7 +24,9 @@ Tap the sun or moon at the top to switch themes without changing the deal. The o
 
 ## Voice and video at online tables
 
-In the browser and the Android website edition, tap the microphone for voice or the camera for video with sound at an online table. Allow device access in the browser. You can mute yourself separately. The headphones button disconnects voice and video without changing game sounds. You can receive other players’ streams with both your devices off.
+In the browser and the Android website edition, tap the microphone for voice or the camera for video with sound at an online table. Allow device access in the browser. You can mute yourself separately.
+
+Tap the headphones button (Listen in) to mute every other player and replace their video with avatars. Tap again to hear and see them. The game remembers this setting on your device. If you have enabled your own mic or camera, you are still sharing until you turn them off with their separate buttons. The speaker controls game sounds. You can receive other players’ streams with both your devices off.
 
 Your microphone and camera start off on first use. Backgrounding stops capture. Returning to a table restores the devices you left on if the browser still grants permission. Turn them off at the table to keep them off next time. The site stores preferences including game mode, table size and tournament options locally on your device.
 
@@ -51,7 +53,7 @@ adb install -r app/build/outputs/apk/fdroid/preview/app-fdroid-preview.apk
 
 The unsigned store artifact is `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`. Use the separate preview for local installation. The Android package manager requires the same signing key for app updates.
 
-For the website edition, run `git switch --detach direct-v0.4.1`, `./test-updates.sh` and `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
+For the website edition, run `git switch --detach direct-v0.4.2`, `./test-updates.sh` and `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
 
 ## Privacy and scope
 
