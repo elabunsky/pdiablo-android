@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">Online spielen ↗</string>
+    <string name="heading">Outs zählen</string>
+    <string name="score">Richtig %1$d/%2$d</string>
+    <string name="flop">Flop</string>
+    <string name="turn">Turn</string>
+    <string name="hand">Deine Hand</string>
+    <string name="straight">Wie viele Karten ergeben eine Straße?</string>
+    <string name="flush">Wie viele Karten ergeben einen Flush?</string>
+    <string name="trips">Wie viele Karten ergeben einen Drilling?</string>
+    <string name="full">Wie viele Karten ergeben ein Full House?</string>
+    <string name="quads">Wie viele Karten ergeben einen Vierling?</string>
+    <string name="hint">Zähle nur die nächste Karte. Nutze mindestens eine deiner Handkarten.</string>
+    <string name="correct">Richtig!</string>
+    <string name="wrong">Schau noch mal</string>
+    <string name="next">Nächste Hand  →</string>
+    <string name="count">%1$d von %2$d unbekannten Karten</string>
+    <string name="browser_missing">Für das Online-Spiel ist ein Browser erforderlich.</string>
+    <string name="open_web">pdiablo.me im Browser öffnen</string>
+    <string name="suits">Pik|Herz|Karo|Kreuz</string>
+    <string name="light_theme">Heller Modus</string>
+    <string name="dark_theme">Dunkler Modus</string>
+</resources>

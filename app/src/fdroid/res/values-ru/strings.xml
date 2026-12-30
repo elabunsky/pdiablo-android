@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">Играть онлайн ↗</string>
+    <string name="heading">Считаем ауты</string>
+    <string name="score">Верно %1$d/%2$d</string>
+    <string name="flop">Флоп</string>
+    <string name="turn">Тёрн</string>
+    <string name="hand">На руках</string>
+    <string name="straight">Сколько карт дадут стрит?</string>
+    <string name="flush">Сколько карт дадут флеш?</string>
+    <string name="trips">Сколько карт дадут тройку?</string>
+    <string name="full">Сколько карт дадут фулл-хаус?</string>
+    <string name="quads">Сколько карт дадут каре?</string>
+    <string name="hint">Считай только следующую карту. В комбинацию должна войти хотя бы одна карта с руки.</string>
+    <string name="correct">Точно!</string>
+    <string name="wrong">Проверим вместе</string>
+    <string name="next">Дальше  →</string>
+    <string name="count">%1$d из %2$d неизвестных карт</string>
+    <string name="browser_missing">Для игры онлайн нужен браузер.</string>
+    <string name="open_web">Открыть pdiablo.me в браузере</string>
+    <string name="suits">Пики|Червы|Бубны|Трефы</string>
+    <string name="light_theme">Светлая тема</string>
+    <string name="dark_theme">Тёмная тема</string>
+</resources>

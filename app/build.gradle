@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+android {
+    namespace 'me.pdiablo.poker'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'me.pdiablo.poker'
+        minSdk 24
+        targetSdk 36
+        versionCode 3
+        versionName '0.3.0'
+    }
+
+    flavorDimensions 'channel'
+    productFlavors {
+        fdroid { dimension 'channel' }
+        direct {
+            dimension 'channel'
+            applicationIdSuffix '.test'
+        }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+        debug {
+            applicationIdSuffix '.debug'
+        }
+        preview {
+            initWith release
+            applicationIdSuffix '.preview'
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    directImplementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.6.2'
+    directImplementation 'androidx.browser:browser:1.9.0'
+}

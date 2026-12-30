@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">Play online ↗</string>
+    <string name="heading">Count the outs</string>
+    <string name="score">Correct %1$d/%2$d</string>
+    <string name="flop">Flop</string>
+    <string name="turn">Turn</string>
+    <string name="hand">Your hand</string>
+    <string name="straight">How many cards complete a straight?</string>
+    <string name="flush">How many cards complete a flush?</string>
+    <string name="trips">How many cards make three of a kind?</string>
+    <string name="full">How many cards make a full house?</string>
+    <string name="quads">How many cards make four of a kind?</string>
+    <string name="hint">Count only the next card. Use at least one of your two cards.</string>
+    <string name="correct">Correct!</string>
+    <string name="wrong">Take another look</string>
+    <string name="next">Next deal  →</string>
+    <string name="count">Outs · %1$d / %2$d</string>
+    <string name="browser_missing">Install a browser to open the online table.</string>
+    <string name="open_web">Opens pdiablo.me in your browser</string>
+    <string name="suits">Spades|Hearts|Diamonds|Clubs</string>
+    <string name="light_theme">Light mode</string>
+    <string name="dark_theme">Dark mode</string>
+</resources>

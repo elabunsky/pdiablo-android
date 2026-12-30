@@ -1,0 +1,27 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional online play opens the proprietary pDiablo service in a browser.
+Categories:
+  - Card Game
+License: GPL-3.0-only
+WebSite: https://pdiablo.me/poker/
+SourceCode: https://github.com/elabunsky/pdiablo-android
+IssueTracker: https://github.com/elabunsky/pdiablo-android/issues
+
+AutoName: pDiablo
+
+RepoType: git
+Repo: https://github.com/elabunsky/pdiablo-android.git
+
+Builds:
+  - versionName: 0.3.0
+    versionCode: 3
+    commit: v0.3.0
+    subdir: app
+    gradle:
+      - fdroid
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: 0.3.0
+CurrentVersionCode: 3

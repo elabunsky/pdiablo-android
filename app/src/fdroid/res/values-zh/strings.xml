@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">在线玩 ↗</string>
+    <string name="heading">计算补牌</string>
+    <string name="score">答对 %1$d/%2$d</string>
+    <string name="flop">翻牌</string>
+    <string name="turn">转牌</string>
+    <string name="hand">手牌</string>
+    <string name="straight">有几张牌能凑成顺子？</string>
+    <string name="flush">有几张牌能凑成同花？</string>
+    <string name="trips">有几张牌能凑成三条？</string>
+    <string name="full">有几张牌能凑成葫芦？</string>
+    <string name="quads">有几张牌能凑成四条？</string>
+    <string name="hint">只考虑下一张牌。成牌时至少使用一张自己的手牌。</string>
+    <string name="correct">答对了！</string>
+    <string name="wrong">来看看答案</string>
+    <string name="next">下一手  →</string>
+    <string name="count">%2$d 张未知牌中有 %1$d 张可用</string>
+    <string name="browser_missing">在线玩需要浏览器。</string>
+    <string name="open_web">用浏览器打开 pdiablo.me</string>
+    <string name="suits">黑桃|红心|方块|梅花</string>
+    <string name="light_theme">浅色模式</string>
+    <string name="dark_theme">深色模式</string>
+</resources>

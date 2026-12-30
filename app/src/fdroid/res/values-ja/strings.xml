@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">オンラインで遊ぶ ↗</string>
+    <string name="heading">アウツを数える</string>
+    <string name="score">正解 %1$d/%2$d</string>
+    <string name="flop">フロップ</string>
+    <string name="turn">ターン</string>
+    <string name="hand">手札</string>
+    <string name="straight">ストレートが完成するカードは何枚？</string>
+    <string name="flush">フラッシュが完成するカードは何枚？</string>
+    <string name="trips">スリーカードになるカードは何枚？</string>
+    <string name="full">フルハウスになるカードは何枚？</string>
+    <string name="quads">フォーカードになるカードは何枚？</string>
+    <string name="hint">次の1枚だけを考えます。手札を1枚以上使ってください。</string>
+    <string name="correct">正解！</string>
+    <string name="wrong">確認しよう</string>
+    <string name="next">次のハンド  →</string>
+    <string name="count">残り%2$d枚のうち%1$d枚</string>
+    <string name="browser_missing">オンラインで遊ぶにはブラウザが必要です。</string>
+    <string name="open_web">ブラウザで pdiablo.me を開く</string>
+    <string name="suits">スペード|ハート|ダイヤ|クラブ</string>
+    <string name="light_theme">ライトモード</string>
+    <string name="dark_theme">ダークモード</string>
+</resources>

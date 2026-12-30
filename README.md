@@ -1,0 +1,50 @@
+# pDiablo for Android
+
+[Русский](README.ru.md) · [F-Droid packaging](fdroid/README.md) · [Online tables](https://pdiablo.me/poker/)
+
+Practice Texas Hold’em outs on your phone. You see your two cards and either the flop or the turn. Pick how many unseen cards complete the requested hand, then compare your answer with the exact cards and the probability of hitting on the next draw.
+
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="240" alt="Counting outs for three of a kind"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="240" alt="Two nines out of 47 unseen cards">
+
+Here you hold a nine and see another nine on the flop. The chance of hitting a third nine on the turn is 2/47, about 4.3%. Opponents may still win. The exercise only counts the specified combination and requires a contribution from your hand. A straight flush also completes a straight or a flush.
+
+## Editions
+
+| Gradle variant | Application ID | What happens when you open it |
+| --- | --- | --- |
+| fdroidRelease | me.pdiablo.poker | Native offline trainer. Tap **Play online** to open the website in a browser. |
+| fdroidPreview | me.pdiablo.poker.preview | Same trainer, signed locally with an Android debug key for testing. |
+| directRelease | me.pdiablo.poker.test | Fullscreen Trusted Web Activity for the website distribution. Uses the existing browser session or starts Google sign-in. |
+
+The trainer supports English, Russian, German, French, Spanish, Portuguese, Japanese, Korean and Chinese. It works in portrait and landscape, retains the current exercise when rotated and keeps the score in the current activity. Online play uses virtual chips. There is no cash wagering.
+
+## Appearance and online names
+
+Tap the sun or moon at the top to switch themes without changing the deal. The offline trainer saves the preference locally. Online tables have a separate toggle next to the sound button on Android. The browser remembers the online setting. Custom names are limited to ten characters. The lobby shortens wide names visually to keep the controls in place.
+
+## Build from source
+
+Use OpenJDK 17, Android SDK platform 36 and Build Tools 35.0.0. Set ANDROID_HOME to the SDK directory and JAVA_HOME to the JDK directory. The pinned Gradle wrapper downloads Gradle 8.11.1 on first use. Dependencies are resolved from Google Maven and Maven Central. No IDE, API key, account or signing secret is needed.
+
+```sh
+git clone https://github.com/elabunsky/pdiablo-android.git
+cd pdiablo-android
+git switch --detach v0.3.0
+./test-deals.sh
+./gradlew :app:lintFdroidRelease :app:assembleFdroidRelease :app:assembleFdroidPreview
+adb install -r app/build/outputs/apk/fdroid/preview/app-fdroid-preview.apk
+```
+
+The unsigned store artifact is `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`. Use the separate preview for local installation. The Android package manager requires the same signing key for app updates.
+
+To build the website edition, run `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
+
+## Privacy and scope
+
+The F-Droid build declares no Android permissions and includes no network client, ad SDK, analytics or Google sign-in code. Practice runs entirely on the device. Opening the optional online tables hands an HTTPS URL to your browser. The browser and the separate proprietary service then handle network requests, accounts, cookies and game state. Online play needs a connection. Guests can play without signing in.
+
+This repository contains the Android source, tests, build configuration and listing materials. The online service, web game, desktop software and signing keys are separate. Report Android bugs in [Issues](https://github.com/elabunsky/pdiablo-android/issues). Include Android version, variant, language and steps to reproduce. Keep login data and private messages out of reports.
+
+## License
+
+Copyright © 2026 pDiablo contributors. The Android client, its artwork and listing materials are released under [GPL-3.0-only](LICENSE), without warranty. The Gradle wrapper remains under [Apache-2.0](LICENSES/Apache-2.0.txt). The direct variant resolves the open source Android Browser Helper and AndroidX Browser libraries under Apache-2.0. The license of this repository applies only to the material distributed here.

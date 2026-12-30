@@ -1,0 +1,1 @@
+First F-Droid build. Practice counting outs on the flop and turn in nine languages. See the exact cards and next-card probability, or open the online tables in your browser. Light and dark themes with a saved preference.

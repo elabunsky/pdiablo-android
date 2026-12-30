@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">Jogar online ↗</string>
+    <string name="heading">Conte os outs</string>
+    <string name="score">Acertos %1$d/%2$d</string>
+    <string name="flop">Flop</string>
+    <string name="turn">Turn</string>
+    <string name="hand">Sua mão</string>
+    <string name="straight">Quantas cartas completam uma sequência?</string>
+    <string name="flush">Quantas cartas completam um flush?</string>
+    <string name="trips">Quantas cartas formam uma trinca?</string>
+    <string name="full">Quantas cartas formam um full house?</string>
+    <string name="quads">Quantas cartas formam uma quadra?</string>
+    <string name="hint">Conte apenas a próxima carta. Use pelo menos uma das suas duas cartas.</string>
+    <string name="correct">Acertou!</string>
+    <string name="wrong">Vamos conferir</string>
+    <string name="next">Próxima mão  →</string>
+    <string name="count">%1$d de %2$d cartas desconhecidas</string>
+    <string name="browser_missing">Para jogar online é preciso um navegador.</string>
+    <string name="open_web">Abrir pdiablo.me no navegador</string>
+    <string name="suits">Espadas|Copas|Ouros|Paus</string>
+    <string name="light_theme">Modo claro</string>
+    <string name="dark_theme">Modo escuro</string>
+</resources>

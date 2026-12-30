@@ -1,0 +1,23 @@
+<resources>
+    <string name="online">Jouer en ligne ↗</string>
+    <string name="heading">Comptez les outs</string>
+    <string name="score">Score %1$d/%2$d</string>
+    <string name="flop">Flop</string>
+    <string name="turn">Turn</string>
+    <string name="hand">Votre main</string>
+    <string name="straight">Combien de cartes donnent une quinte ?</string>
+    <string name="flush">Combien de cartes donnent une couleur ?</string>
+    <string name="trips">Combien de cartes donnent un brelan ?</string>
+    <string name="full">Combien de cartes donnent un full ?</string>
+    <string name="quads">Combien de cartes donnent un carré ?</string>
+    <string name="hint">Comptez seulement la prochaine carte. Utilisez au moins une de vos cartes.</string>
+    <string name="correct">Bravo !</string>
+    <string name="wrong">Vérifions</string>
+    <string name="next">Main suivante  →</string>
+    <string name="count">%1$d cartes inconnues sur %2$d</string>
+    <string name="browser_missing">Un navigateur est nécessaire pour jouer en ligne.</string>
+    <string name="open_web">Ouvrir pdiablo.me dans le navigateur</string>
+    <string name="suits">Pique|Cœur|Carreau|Trèfle</string>
+    <string name="light_theme">Mode clair</string>
+    <string name="dark_theme">Mode sombre</string>
+</resources>
