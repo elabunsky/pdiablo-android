@@ -1,10 +1,11 @@
 <resources>
     <string name="app_name" translatable="false">pDiablo</string>
     <color name="cocoa">#241A17</color>
-    <style name="LaunchTheme" parent="@android:style/Theme.Material.NoActionBar">
+    <style name="LaunchBase" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowBackground">@color/cocoa</item>
         <item name="android:statusBarColor">@color/cocoa</item>
         <item name="android:navigationBarColor">@color/cocoa</item>
     </style>
+    <style name="LaunchTheme" parent="@style/LaunchBase"/>
 </resources>

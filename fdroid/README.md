@@ -17,8 +17,8 @@ This is an upstream packaging candidate. Inclusion in the main index requires a 
 ```sh
 fdroid lint -f me.pdiablo.poker
 fdroid checkupdates me.pdiablo.poker
-fdroid scanner -e me.pdiablo.poker:3
-fdroid build --test me.pdiablo.poker:3
+fdroid scanner -e me.pdiablo.poker:4
+fdroid build --test me.pdiablo.poker:4
 ```
 
 5. Open a metadata merge request following the [submission guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/). Include the tag, source link, license, privacy notes, test results and any eligibility evidence.

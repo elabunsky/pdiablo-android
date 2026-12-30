@@ -27,7 +27,7 @@
 ```sh
 git clone https://github.com/elabunsky/pdiablo-android.git
 cd pdiablo-android
-git switch --detach v0.3.0
+git switch --detach v0.3.1
 ./test-deals.sh
 ./gradlew :app:lintFdroidRelease :app:assembleFdroidRelease :app:assembleFdroidPreview
 adb install -r app/build/outputs/apk/fdroid/preview/app-fdroid-preview.apk
