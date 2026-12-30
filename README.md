@@ -43,7 +43,7 @@ adb install -r app/build/outputs/apk/fdroid/preview/app-fdroid-preview.apk
 
 The unsigned store artifact is `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`. Use the separate preview for local installation. The Android package manager requires the same signing key for app updates.
 
-For the website edition, run `git switch --detach direct-v0.3.2`, `./test-updates.sh` and `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
+For the website edition, run `git switch --detach direct-v0.3.3`, `./test-updates.sh` and `./gradlew :app:assembleDirectRelease`. Sign the resulting unsigned APK externally. A fullscreen Trusted Web Activity requires the corresponding certificate fingerprint in the domain’s public Digital Asset Links file. Test a signed build with `./verify-release.sh /path/to/signed.apk /path/to/assetlinks.json`. A different certificate may open the site with browser controls.
 
 ## Privacy and scope
 

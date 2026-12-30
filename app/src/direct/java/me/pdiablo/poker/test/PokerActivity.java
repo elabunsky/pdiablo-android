@@ -109,12 +109,12 @@ public final class PokerActivity extends LauncherActivity {
         super.onDestroy();
     }
 
-    // Let the page draw its background behind the camera cutout. The page
-    // uses safe-area insets for text and buttons, including after rotation.
+    // Keep immersive mode, but ask the browser to avoid the physical cutout.
+    // The website also handles insets for edge-to-edge browser implementations.
     @Override
     protected TrustedWebActivityDisplayMode getDisplayMode() {
         int cutout = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
-                ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES : 0;
+                ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER : 0;
         return new TrustedWebActivityDisplayMode.ImmersiveMode(true, cutout);
     }
 

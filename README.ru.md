@@ -39,7 +39,7 @@ git switch --detach v0.3.1
 adb install -r app/build/outputs/apk/fdroid/preview/app-fdroid-preview.apk
 ```
 
-Для каталога предназначен файл `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`. Устанавливать на телефон нужно подписанную версию. Для сборки APK сайта без подписи выполните `git switch --detach direct-v0.3.2`, `./test-updates.sh` и `./gradlew :app:assembleDirectRelease`. Для его обновления нужен первоначальный ключ и действующая связь сертификата с доменом.
+Для каталога предназначен файл `app/build/outputs/apk/fdroid/release/app-fdroid-release-unsigned.apk`. Устанавливать на телефон нужно подписанную версию. Для сборки APK сайта без подписи выполните `git switch --detach direct-v0.3.3`, `./test-updates.sh` и `./gradlew :app:assembleDirectRelease`. Для его обновления нужен первоначальный ключ и действующая связь сертификата с доменом.
 
 ## Данные и права
 
