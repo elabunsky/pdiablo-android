@@ -31,6 +31,11 @@ final class ReleaseFeed {
                 preferences.getLong("laterTime", 0), System.currentTimeMillis());
     }
 
+    String launchFragment(AndroidRelease installed) {
+        return installed.fragment(preferences.getInt("laterCode", 0),
+                preferences.getLong("laterTime", 0), System.currentTimeMillis());
+    }
+
     void later(AndroidRelease release) {
         preferences.edit().putInt("laterCode", release.code)
                 .putLong("laterTime", System.currentTimeMillis()).apply();

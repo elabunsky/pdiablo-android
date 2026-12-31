@@ -25,8 +25,17 @@ final class AndroidRelease {
     }
 
     boolean shouldOffer(long installed, int laterCode, long laterTime, long now) {
-        return code > installed && !(laterCode == code && laterTime > 0
-                && now >= laterTime && now - laterTime < 24 * HOUR);
+        return code > installed && !(laterCode == code && snoozed(laterTime, now));
+    }
+
+    private static boolean snoozed(long laterTime, long now) {
+        return laterTime > 0 && now >= laterTime && now - laterTime < 24 * HOUR;
+    }
+
+    String fragment(int laterCode, long laterTime, long now) {
+        String version = "apk=" + code + "&version=" + name;
+        if (laterCode <= code || !snoozed(laterTime, now)) return version;
+        return version + "&later=" + laterCode + "&until=" + (laterTime + 24 * HOUR);
     }
 
     String download() {

@@ -20,8 +20,8 @@ android {
         direct {
             dimension 'channel'
             applicationIdSuffix '.test'
-            versionCode 9
-            versionName '0.4.2'
+            versionCode 18
+            versionName '0.4.11'
         }
     }
 

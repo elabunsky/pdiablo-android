@@ -18,6 +18,16 @@ public final class AndroidReleaseTest {
         check(release.shouldOffer(4, 5, now, now + 24 * hour));
         check(release.shouldOffer(4, 5, now, now - 1));
         check(release.shouldOffer(3, 4, now, now + 1));
+        AndroidRelease installed = AndroidRelease.parse(app, "9", "0.4.2");
+        AndroidRelease update = AndroidRelease.parse(app, "10", "0.4.3");
+        check(update.shouldOffer(installed.code, 0, 0, now));
+        check(!installed.shouldOffer(update.code, 0, 0, now));
+        String version = "apk=9&version=0.4.2";
+        check(installed.fragment(0, 0, now).equals(version));
+        check(installed.fragment(10, now, now + 1).equals(version + "&later=10&until=" + (now + 24 * hour)));
+        check(installed.fragment(10, now, now + 24 * hour).equals(version));
+        check(installed.fragment(10, now, now - 1).equals(version));
+        check(installed.fragment(9, now, now + 1).equals(version));
         check(!AndroidRelease.fresh(0, now));
         check(!AndroidRelease.fresh(now + hour, now));
         check(AndroidRelease.fresh(now, now + 6 * hour - 1));
